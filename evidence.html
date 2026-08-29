@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='9' fill='%2311806a'/></svg>" />
+<title>Benelux Euthanasia Network — Evidence &amp; Sources</title>
+<meta name="description" content="Full data tables and citations behind every connection in the Benelux euthanasia network." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+<nav class="nav">
+  <div class="brand"><span class="dot"></span><b>Benelux EAS Network</b><span>policy &amp; practice, fully sourced</span></div>
+  <div class="links">
+    <a href="index.html">Network graph</a>
+    <a href="analysis.html">Structural analysis</a>
+    <a href="evolution.html">Historical evolution</a>
+    <a href="forecast.html">Forecast</a>
+    <a href="methods.html">Methods &amp; inference</a>
+    <a href="evidence.html" class="active">Evidence</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="eyebrow">The receipts</div>
+  <h1>Evidence behind every connection</h1>
+  <p>Each link drawn in the network graph is reproduced below with the document, article, report or piece of legislation that proves it. Nothing here is inferred: where a relationship is a parallel rather than a documented transfer, it is labelled as <i>convergent practice</i> and each side is cited independently.</p>
+  <div class="meta">
+    <span><b id="m-cross">–</b> cross-border connections</span>
+    <span><b id="m-edges">–</b> total connections</span>
+    <span><b id="m-nodes">–</b> actors</span>
+    <span><b id="m-sources">–</b> sources in bibliography</span>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- CROSS-BORDER -->
+  <section>
+    <div class="section-head">
+      <h2>1 · Cross-border connections</h2>
+      <p>The heart of the analysis: every documented link <i>between</i> the three countries (or between a Benelux actor and a transnational body), spanning both how laws were drafted and inspired and how euthanasia is actually carried out, reviewed and reported.</p>
+    </div>
+    <div class="tablewrap">
+      <table id="tbl-cross">
+        <thead><tr>
+          <th data-k="from">From <span class="sortar">↕</span></th>
+          <th data-k="rel">Relationship <span class="sortar">↕</span></th>
+          <th data-k="to">To <span class="sortar">↕</span></th>
+          <th data-k="layer">Layer <span class="sortar">↕</span></th>
+          <th>What the link is, and the source that proves it</th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- FULL LEDGER -->
+  <section>
+    <div class="section-head">
+      <h2>2 · Full connection ledger</h2>
+      <p>All connections in the network — cross-border and within-country — with their citations. Filter by country, layer, or type, or search the text.</p>
+    </div>
+    <div class="filters" id="ledger-filters">
+      <span class="label">Filter</span>
+      <input class="tbl-search" id="ledger-search" type="text" placeholder="Search actors, relationships, descriptions…" />
+    </div>
+    <div class="tablewrap">
+      <table id="tbl-all">
+        <thead><tr>
+          <th data-k="from">From <span class="sortar">↕</span></th>
+          <th data-k="rel">Relationship <span class="sortar">↕</span></th>
+          <th data-k="to">To <span class="sortar">↕</span></th>
+          <th data-k="cross">Type <span class="sortar">↕</span></th>
+          <th data-k="layer">Layer <span class="sortar">↕</span></th>
+          <th>Description &amp; sources</th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="fnote" id="ledger-count"></p>
+  </section>
+
+  <!-- ACTORS -->
+  <section>
+    <div class="section-head">
+      <h2>3 · Actor directory</h2>
+      <p>Every node in the graph: who they are, their country and category, and the sources establishing their role.</p>
+    </div>
+    <div class="filters" id="actor-filters">
+      <span class="label">Filter</span>
+      <input class="tbl-search" id="actor-search" type="text" placeholder="Search actors…" />
+    </div>
+    <div class="tablewrap">
+      <table id="tbl-actors">
+        <thead><tr>
+          <th data-k="label">Actor <span class="sortar">↕</span></th>
+          <th data-k="country">Country <span class="sortar">↕</span></th>
+          <th data-k="category">Category <span class="sortar">↕</span></th>
+          <th>Role</th>
+          <th>Sources</th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- BIBLIOGRAPHY -->
+  <section>
+    <div class="section-head">
+      <h2>4 · Source bibliography</h2>
+      <p>The numbered references used throughout the tables above. Official primary sources (the Belgian CFCEE, Luxembourg CNCE and Dutch RTE records and the underlying legislation) are combined with peer-reviewed studies and supranational documents.</p>
+    </div>
+    <div class="reflist" id="biblio"></div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap-f">
+    <div>Every connection here is traceable to a published source. Links open the original document.</div>
+    <div><a href="index.html">← Back to the interactive graph</a></div>
+  </div>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/evidence.js"></script>
+</body>
+</html>

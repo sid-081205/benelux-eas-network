@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='9' fill='%2311806a'/></svg>" />
+<title>Benelux Euthanasia Network — Methods &amp; Inference</title>
+<meta name="description" content="Network boundary specification, tie codebook, multiplex layer decomposition, country mixing matrix and a Monte-Carlo permutation test of cross-border homophily." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+<nav class="nav">
+  <div class="brand"><span class="dot"></span><b>Benelux EAS Network</b><span>policy &amp; practice, fully sourced</span></div>
+  <div class="links">
+    <a href="index.html">Network graph</a>
+    <a href="analysis.html">Structural analysis</a>
+    <a href="evolution.html">Historical evolution</a>
+    <a href="forecast.html">Forecast</a>
+    <a href="methods.html" class="active">Methods &amp; inference</a>
+    <a href="evidence.html">Evidence</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="eyebrow">How this was done</div>
+  <h1>Methods, in plain terms</h1>
+  <p>This page explains, simply, how the network was put together and how to trust what it shows: <b>(1)</b> who and what got included, <b>(2)</b> the kinds of connection that were recorded, <b>(3)</b> how law-and-policy links compare with everyday-practice links, and <b>(4)</b> the key question for a study of cooperation — <b>do actors mostly stick to their own country, or do they genuinely work across borders?</b> — with a simple check of whether that pattern could just be chance.</p>
+</header>
+
+<main class="wrap">
+
+  <!-- 1 · HOW IT WAS BUILT -->
+  <section>
+    <div class="section-head">
+      <h2>1 · How the network was built</h2>
+      <p>Two simple rules decide what is on the map. Stating them is what separates a real finding from “the things I happened to draw”.</p>
+    </div>
+    <div class="twocol">
+      <div class="spec">
+        <h4>Who counts as an actor</h4>
+        <p>Anyone — a government body, a law, a commission, an organisation, a researcher, or a patient case — that a <b>named, citeable source</b> shows took part in euthanasia <b>policy</b> (making or judging the law) or <b>practice</b> (assessing, reporting, carrying out, or campaigning) in Belgium, Luxembourg or the Netherlands. Cross-national bodies that link the three are included too.</p>
+        <h4>What counts as a connection</h4>
+        <p>A link between two actors is only drawn when a <b>specific source proves it</b> (for example “created”, “reports to”, “modelled on”, “co-authored with”, “member of”). <b>Nothing is guessed.</b> Where two countries simply do the same thing without one copying the other, it is labelled “convergent practice” and each side is cited on its own.</p>
+      </div>
+      <div class="spec">
+        <h4>Things to keep in mind</h4>
+        <ul class="lim">
+          <li><b>It only contains what is documented.</b> Well-recorded official bodies show up more than informal contacts that never made it into print.</li>
+          <li><b>It is a hand-built map, not a random sample.</b> So it describes <i>this</i> field as it is documented — it is not a survey you can generalise to other countries.</li>
+          <li><b>Links are yes/no.</b> We record whether a connection exists, not how strong or how frequent it is.</li>
+        </ul>
+        <p class="tiny" style="margin-top:12px">In short: treat it as a carefully sourced description of the field, and a starting point — not the last word.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 · TYPES OF CONNECTION -->
+  <section>
+    <div class="section-head">
+      <h2>2 · The kinds of connection</h2>
+      <p>The many different relationships boil down to a handful of <b>types</b>, each meaning one clear thing. The last column shows real examples from the data.</p>
+    </div>
+    <div class="tablewrap">
+      <table id="tbl-codebook">
+        <thead><tr>
+          <th>Type of connection</th>
+          <th class="num">How many</th>
+          <th class="num">Cross-border</th>
+          <th>Examples from the data</th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 3 · POLICY VS PRACTICE -->
+  <section>
+    <div class="section-head">
+      <h2>3 · Law-and-policy links vs everyday-practice links</h2>
+      <p>Every connection is either about <b>law and policy</b> (writing or judging the law) or <b>everyday practice</b> (how euthanasia is assessed, reported and carried out). Splitting them shows that cooperation looks different in each.</p>
+    </div>
+    <div class="tablewrap">
+      <table id="tbl-layers">
+        <thead><tr>
+          <th>Type of link</th>
+          <th class="num">Actors involved</th>
+          <th class="num">Connections</th>
+          <th class="num">Cross-border</th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="fnote">“Cross-border” counts the connections that join two different countries (or a country and a cross-national body).</p>
+  </section>
+
+  <!-- 4 · WITHIN VS ACROSS BORDERS -->
+  <section>
+    <div class="section-head">
+      <h2>4 · Do actors cooperate within or across borders?</h2>
+      <p>This is the core question for a study of Benelux cooperation. The table shows how many connections run between each pair of countries; then we check whether the “stay-at-home” pattern is real or just luck.</p>
+    </div>
+
+    <div class="infer-grid">
+      <div>
+        <h4 class="mini-h">Who connects with whom</h4>
+        <p class="mini-p">Number of connections between each pair of countries. The shaded diagonal is <b>within a single country</b>; everything off it is <b>cross-border</b>.</p>
+        <div class="tablewrap">
+          <table id="tbl-mix"><thead></thead><tbody></tbody></table>
+        </div>
+        <div class="ei" id="ei-box"></div>
+      </div>
+      <div>
+        <h4 class="mini-h">Is the pattern just chance?</h4>
+        <p class="mini-p">To check, we randomly re-shuffled which country each actor belongs to 8,000 times, keeping the links fixed, and recorded what share stayed within a country each time. The bars show those random results; the green line is the <b>real</b> network.</p>
+        <div id="perm-chart"></div>
+        <div class="ei" id="perm-box"></div>
+      </div>
+    </div>
+
+    <div class="callout" style="margin-top:22px">
+      <h5>What this means — and what it doesn't</h5>
+      <p id="infer-plain"></p>
+      <p>Remember the limits from §1: this is a sourced description of documented links, not a random sample, and the links are yes/no. So the result tells you how the <i>documented</i> Benelux field is organised — it doesn't prove what causes cooperation, and it can't be generalised to other countries.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap-f">
+    <div>The tables and the chance-check on this page are all worked out automatically from the sourced connections in <code>js/data.js</code>.</div>
+    <div><a href="analysis.html">← Back to the analysis</a></div>
+  </div>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/sna.js"></script>
+<script src="js/methods.js"></script>
+</body>
+</html>

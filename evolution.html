@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='9' fill='%2311806a'/></svg>" />
+<title>Benelux Euthanasia Network — Historical Evolution</title>
+<meta name="description" content="Scroll through the documented history of the Benelux euthanasia policy network. Spectral clustering reveals how communities formed as actors and cross-border links entered the system." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650&display=swap" rel="stylesheet" />
+<link href="https://unpkg.com/vis-network@9.1.9/styles/vis-network.min.css" rel="stylesheet" />
+<link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+<nav class="nav">
+  <div class="brand"><span class="dot"></span><b>Benelux EAS Network</b><span>policy &amp; practice, fully sourced</span></div>
+  <div class="links">
+    <a href="index.html">Network graph</a>
+    <a href="analysis.html">Structural analysis</a>
+    <a href="evolution.html" class="active">Historical evolution</a>
+    <a href="forecast.html">Forecast</a>
+    <a href="methods.html">Methods &amp; inference</a>
+    <a href="evidence.html">Evidence</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="eyebrow">Temporal network analysis · spectral clustering</div>
+  <h1>How the Benelux network grew</h1>
+  <p>Scrub through history to see which actors and documented links were present at each year. Communities are detected with <b>spectral clustering</b> on the normalised graph Laplacian (Ng–Jordan–Weiss, 2002): the number of groups is chosen by the <i>eigengap heuristic</i> on the smallest Laplacian eigenvalues. Filter by country to see each national system emerge, or view the full Benelux web including transnational bridges.</p>
+  <div class="meta">
+    <span><b id="h-year">–</b> selected year</span>
+    <span><b id="h-nodes">–</b> active actors</span>
+    <span><b id="h-edges">–</b> active links</span>
+    <span><b id="h-comm">–</b> spectral groups</span>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- timeline controls -->
+  <section>
+    <div class="section-head">
+      <h2>1 · Timeline</h2>
+      <p>Each year shows only actors whose entry date has passed and links first evidenced on or before that year. Play to animate, or drag the slider.</p>
+    </div>
+    <div class="timeline-bar">
+      <button type="button" class="tl-btn" id="btn-play" title="Play / pause">▶</button>
+      <input type="range" id="year-slider" class="year-slider" min="0" max="100" value="100" />
+      <span class="year-readout" id="year-readout">2025</span>
+      <div class="country-tabs" id="country-tabs">
+        <button type="button" class="ctab active" data-c="ALL">All Benelux</button>
+        <button type="button" class="ctab" data-c="BE">Belgium</button>
+        <button type="button" class="ctab" data-c="LU">Luxembourg</button>
+        <button type="button" class="ctab" data-c="NL">Netherlands</button>
+      </div>
+    </div>
+    <div class="timeline-ticks" id="timeline-ticks"></div>
+  </section>
+
+  <!-- graph + panel -->
+  <section>
+    <div class="section-head">
+      <h2>2 · Network at this moment</h2>
+      <p><b>Colour = spectral community</b> (from Laplacian eigenvectors, not country). <b>Size = betweenness centrality</b> — how much the actor bridges otherwise separate parts. Teal edges are cross-border. New actors and links for the selected year are highlighted.</p>
+    </div>
+    <div class="analysis-shell">
+      <div class="graph-card">
+        <div class="cardhead">
+          <span class="ch-title" id="graph-title">Full Benelux network</span>
+          <span class="ch-sub"><span class="ch-dot" style="background:var(--cross)"></span>colour = spectral group &nbsp;·&nbsp; size = bridge role &nbsp;·&nbsp; teal = cross-border</span>
+        </div>
+        <div id="network-ev"><div class="graph-loading">Building snapshot…</div></div>
+        <div class="legend" id="ev-legend"></div>
+      </div>
+      <aside class="panel" id="ev-panel"></aside>
+    </div>
+  </section>
+
+  <!-- metrics -->
+  <section>
+    <div class="section-head">
+      <h2>3 · Structure at this year</h2>
+      <p>Spectral diagnostics recomputed live for the active subgraph. Modularity measures how well the detected communities match the edge pattern (Newman, 2006).</p>
+    </div>
+    <div class="metric-grid" id="ev-metrics"></div>
+  </section>
+
+  <!-- events this year -->
+  <section>
+    <div class="section-head">
+      <h2>4 · What entered the network</h2>
+      <p>Actors and documented links whose sourced start year equals the selected year. Cross-border additions are the main drivers of Benelux integration.</p>
+    </div>
+    <div class="twocol">
+      <div class="spec" id="ev-new-nodes">
+        <h4>New actors</h4>
+        <p class="empty-ev">Nothing new this year.</p>
+      </div>
+      <div class="spec" id="ev-new-edges">
+        <h4>New links</h4>
+        <p class="empty-ev">Nothing new this year.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- change since previous event year -->
+  <section>
+    <div class="section-head">
+      <h2>5 · Impact since the previous step</h2>
+      <p>Comparing the current snapshot to the prior timeline year with any change. High-betweenness newcomers are the actors most likely to reshape cooperation patterns — the same signal future prediction would target.</p>
+    </div>
+    <div class="spec" id="ev-impact">
+      <p class="empty-ev">Select a later year to see structural impact.</p>
+    </div>
+  </section>
+
+  <!-- theory -->
+  <section>
+    <div class="section-head">
+      <h2>6 · Method (spectral clustering on temporal snapshots)</h2>
+      <p>Grounded in the standard spectral graph theory pipeline used for community detection in political and policy networks.</p>
+    </div>
+    <div class="twocol">
+      <div class="spec">
+        <h4>Snapshot construction</h4>
+        <p>At year <i>t</i>, the active graph <i>G(t)</i> contains every actor with <code>since ≤ t</code> and every edge with <code>year ≤ t</code> whose endpoints are both active. Years are taken from the sourced dataset in <code>js/temporal-meta.js</code> (law enactment dates, founding years, publication years of documented transfers). This is a <b>documented-history</b> view, not a claim about when informal contact began.</p>
+        <h4>Normalised Laplacian</h4>
+        <p>For adjacency matrix <i>A</i> and degree matrix <i>D</i>, we use the symmetric normalised Laplacian <i>L<sub>sym</sub> = I − D<sup>−½</sup>AD<sup>−½</sup></i> (Chung, 1997). Small eigenvalues correspond to well-separated communities; the <b>eigengap</b> between λ<sub>k</sub> and λ<sub>k+1</sub> selects the number of groups <i>k</i>.</p>
+      </div>
+      <div class="spec">
+        <h4>Embedding &amp; clustering</h4>
+        <p>Following Ng, Jordan &amp; Weiss (2002), each node is mapped to the first <i>k</i> eigenvectors of <i>L<sub>sym</sub></i>, rows are ℓ²-normalised, and <i>k</i>-means assigns communities. This finds groups that are well-connected internally and weakly connected externally — policy “coalitions” rather than country labels.</p>
+        <h4>Betweenness &amp; influence</h4>
+        <p>Brandes betweenness on each snapshot identifies actors whose arrival or new links most increase cross-community traffic. When a new edge connects previously separate spectral groups, it is flagged as a <b>structural bridge</b> — the pattern that cross-border legal transfers (NL→BE, BE→LU) and research consortia (EURELD) follow in this dataset.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap-f">
+    <div>Temporal years are annotated in <code>js/temporal-meta.js</code> from the same sources as the <a href="evidence.html">Evidence</a> page.</div>
+    <div><a href="analysis.html">Static structural analysis →</a></div>
+  </div>
+</footer>
+
+<script src="https://unpkg.com/vis-network@9.1.9/standalone/umd/vis-network.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/temporal-meta.js"></script>
+<script src="js/spectral.js"></script>
+<script src="js/temporal.js"></script>
+<script src="js/evolution.js"></script>
+</body>
+</html>
